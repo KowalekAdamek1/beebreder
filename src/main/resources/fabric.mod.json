@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "beebreeder",
+  "version": "${version}",
+  "name": "Bee Breeder",
+  "description": "Automatycznie rozmnaza dorosle pszczoly kwiatami z ekwipunku.",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["pl.beebreeder.BeeBreederClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
