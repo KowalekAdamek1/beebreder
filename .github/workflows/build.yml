@@ -4,8 +4,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 25
@@ -13,6 +13,7 @@ jobs:
         with:
           gradle-version: '9.6.0'
       - name: Build
+        shell: bash
         run: gradle build --stacktrace 2>&1 | tee build.log
       - name: Show errors
         if: failure()
@@ -21,3 +22,4 @@ jobs:
         with:
           name: beebreeder
           path: build/libs/*.jar
+          if-no-files-found: error
